@@ -1,0 +1,31 @@
+{
+  "name": "page-pulse-backend",
+  "version": "1.0.0",
+  "description": "Express backend for Page Pulse: audits a URL and returns a JSON report.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "jest"
+  },
+  "keywords": [
+    "url-audit",
+    "seo",
+    "accessibility",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "supertest": "^7.2.2"
+  }
+}

@@ -1,0 +1,42 @@
+.pulse-header {
+  width: 100%;
+  height: 64px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.pulse-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pulse-line {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: var(--pulse-idle);
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: pulse-draw 2.4s ease-in-out infinite;
+  transition: stroke 0.3s ease;
+}
+
+@keyframes pulse-draw {
+  0% { stroke-dashoffset: 620; }
+  45% { stroke-dashoffset: 0; }
+  55% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -620; }
+}
+
+.pulse-header--scanning .pulse-line { stroke: var(--accent); }
+.pulse-header--good .pulse-line { stroke: var(--good); }
+.pulse-header--warn .pulse-line { stroke: var(--warn); }
+.pulse-header--bad .pulse-line { stroke: var(--bad); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
